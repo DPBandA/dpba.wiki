@@ -42,4 +42,6 @@ directory as required.
 
 `$ sudo chown www-data -R /var/www/html/main`
 
+With the site content in the correct location, we can now point our web browser at website address such as dpbennett.com.jm/wp-admin/install.php. This will allow us to start the web-based installation process.
 
+# Install SSL
