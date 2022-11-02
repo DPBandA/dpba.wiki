@@ -6,4 +6,31 @@ Install the Apache webserver using Webmin. Setup the required virtual servers. F
 Install PHP with `sudo apt install php`. Install the Apache PHP module with `sudo apt install libapache2-mod-php`. Enable the PHP module with Webmin through `Apache Webserver` -> `Global configuration` -> `Configure Apache Modules`.
 # MySQL (MariaDB)
 Install the MySQL database server with Webmin. Create a user with `User Permissions` and grant the user all permissions. Create a general purpose database. For example, create a database called dpba that can be used to store WordPress tables.
+# WordPress
+Prepare the web space as follows:
+## Install WordPress
+....
+## Managing Web Site Contents
+Start by creating a group called www to which we will add any users who need to be able to modify
+the web site installations, and we’ll add ourselves to that group. We can override the default umask for this
+group via the -K parameter. For example:
+
+`$ sudo groupadd -K UMASK=0002 www`
+
+`$ sudo usermod -G www dbennett`
+
+Once we log out and log back in, the group membership change will be active.
+
+Next, we’ll change the ownership and permissions of the website directory (e.g. /var/www/html/main) and any directories it contains so the www group has full access to it.
+
+`$ sudo chgrp -R www /var/www/html/main`
+
+`$ sudo chmod u+rwx,g+srwx,o+rx /var/www/html/main`
+
+Instead of the full permission string, we could have also specified octal mode 2775. On CentOS, the
+web server runs as the apache user, and on Ubuntu it runs as www-data, you will need to chown the file and
+directory as required.
+
+`$ sudo chown www-data -R /var/www/html/main`
+
 
