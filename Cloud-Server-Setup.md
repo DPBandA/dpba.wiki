@@ -9,7 +9,16 @@ Install the MySQL database server with Webmin. Create a user with `User Permissi
 # WordPress
 Prepare the web space as follows:
 ## Install WordPress
-....
+Change to your home directory and download the latest version of WordPress with the following command:
+
+`$ curl https://wordpress.org/latest.tar.gz -o wordpress.tar.gz`
+
+Next, we unpack the tarball. We can unpack it here and then move the required files and directories to
+the web root, or we can unpack it directly to the web root. We’ll do the latter by telling tar to strip the first
+directory component from the archive and specifying a target directory using the -C option. For example:
+
+`$ sudo tar -xz --strip-components=1 -C /var/www/html/main/ -f wordpress.tar.gz`
+
 ## Managing Web Site Contents
 Start by creating a group called www to which we will add any users who need to be able to modify
 the web site installations, and we’ll add ourselves to that group. We can override the default umask for this
