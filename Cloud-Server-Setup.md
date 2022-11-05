@@ -44,4 +44,6 @@ directory as required.
 
 With the site content in the correct location, we can now point our web browser at website address such as dpbennett.com.jm/wp-admin/install.php. This will allow us to start the web-based installation process.
 
-# Install SSL
+# Install and Setup SSL
+Install certbot using the instructions found [here](https://certbot.eff.org/instructions).
+
