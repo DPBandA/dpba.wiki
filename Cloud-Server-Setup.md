@@ -46,4 +46,5 @@ With the site content in the correct location, we can now point our web browser 
 
 # Install and Setup SSL
 Install certbot using the instructions found [here](https://certbot.eff.org/instructions).
+Setup SSL for a domain using the command `sudo certbot --apache`
 
