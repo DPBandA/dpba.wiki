@@ -45,7 +45,7 @@ directory as required.
 With the site content in the correct location, we can now point our web browser at website address such as dpbennett.com.jm/wp-admin/install.php. This will allow us to start the web-based installation process.
 
 ## Email Server
-Install the FluentSMTP by [FluentSMTP & WPManageNinja Team](https://fluentsmtp.com/) plugin. [Check the documentation first](https://fluentsmtp.com/docs/connect-gmail-or-google-workspace-emails-with-fluentsmtp/) or [Watch the video tutorial](https://www.youtube.com/watch?v=_d78bscNaX8) to create API keys at Google.
+Install the FluentSMTP by [FluentSMTP & WPManageNinja Team](https://fluentsmtp.com/) plugin. Configure Gmail/Google Workspace API Settings by [checking the documentation](https://fluentsmtp.com/docs/connect-gmail-or-google-workspace-emails-with-fluentsmtp/) or [watching the video tutorial](https://www.youtube.com/watch?v=_d78bscNaX8) to create API keys at Google.
 
 # Install and Setup SSL
 Install certbot using the instructions found [here](https://certbot.eff.org/instructions).
