@@ -70,9 +70,7 @@ To install Payara Server on Ubuntu, you can follow these steps. As of my last kn
 
    You can log in using the admin credentials you provided during domain creation.
 
-Remember to replace `<version>` and `yourdomainname` with appropriate values as needed. Additionally, please check the official Payara documentation or website for any updates or changes that might have occurred after my last knowledge update in September 2021.
-
-7. **Payara Server as Service**:
+7. **Payara Server as a Service**:
 
    To run Payara Server as a service on Ubuntu read this [blog post](https://blog.payara.fish/running-payara-server-as-a-service-added-support-for-systemd-on-linux). 
 
