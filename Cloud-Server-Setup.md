@@ -72,6 +72,10 @@ To install Payara Server on Ubuntu, you can follow these steps. As of my last kn
 
 Remember to replace `<version>` and `yourdomainname` with appropriate values as needed. Additionally, please check the official Payara documentation or website for any updates or changes that might have occurred after my last knowledge update in September 2021.
 
+7. **Payara Server as Service**:
+
+   To run Payara Server as a service on Ubuntu read this [blog post](https://blog.payara.fish/running-payara-server-as-a-service-added-support-for-systemd-on-linux). 
+
 # Apache Webserver
 Install the Apache webserver using Webmin. Setup the required virtual servers. For example, create a server with Document root /var/www/html/main, Server Name srvr.dpbennett.com.jm and Port 80. However, the port for the default virtual server should be changed to say 90 so that the Glassfish/Payara application server can be run on port 80.
 
