@@ -3,7 +3,7 @@ DPB&A websites and web applications are hosted on a cloud server with the Ubuntu
 # Webmin Configuration
 SSL encryption should be configured under the Let's Encrypt tab by requesting a certificate with a renewal period of at least 3 months. Two-Factor Authentication (2FA) should be configured with Google Authenticator. The Webmin user that is logged on must also enable 2FA.
 # Apache Webserver
-Install the Apache webserver using Webmin. Setup the required virtual servers. For example, create a server with Document root /var/www/html/main, Server Name srvr.dpbennett.com.jm and Port 80.
+Install the Apache webserver using Webmin. Setup the required virtual servers. For example, create a server with Document root /var/www/html/main, Server Name srvr.dpbennett.com.jm and Port 80. However, the port for the default virtual server should be changed to say 90 so that the Glassfish/Payara application server can be run on port 80.
 # PHP
 Install PHP with `sudo apt install php`. Install the Apache PHP module with `sudo apt install libapache2-mod-php`. Enable the PHP module with Webmin through `Apache Webserver` -> `Global configuration` -> `Configure Apache Modules`.
 # MySQL (MariaDB)
