@@ -2,6 +2,76 @@
 DPB&A websites and web applications are hosted on a cloud server with the Ubuntu operating system and managed with the [Webmin](https://webmin.com/index.html) system administration web application. Setup of Webmin on Debian based Linux operating systems such as Ubuntu can be found [here](https://webmin.com/deb.html).
 # Webmin Configuration
 SSL encryption should be configured under the Let's Encrypt tab by requesting a certificate with a renewal period of at least 3 months. Two-Factor Authentication (2FA) should be configured with Google Authenticator. The Webmin user that is logged on must also enable 2FA.
+
+# Payara Application Server
+To install Payara Server on Ubuntu, you can follow these steps. As of my last knowledge update in September 2021, these steps should work. Keep in mind that there might have been updates or changes since then.
+
+1. **Update Packages**:
+   It's always a good practice to update your package repositories before installing any new software. Open a terminal and run:
+
+   ```bash
+   sudo apt update
+   sudo apt upgrade
+   ```
+
+2. **Install Java**:
+   Payara Server requires Java to run. You can install OpenJDK, which is an open-source implementation of Java, using the following command:
+
+   ```bash 
+   sudo apt install openjdk-8-jdk
+   sudo apt install openjdk-default
+   ```
+
+   Verify that Java has been installed by running:
+
+   ```bash
+   java -version
+   ```
+
+3. **Download Payara Server**:
+   Visit the official Payara Server download page (https://www.payara.fish/downloads) to get the link to the latest version. Alternatively, you can use the `wget` command to download it directly from the terminal. Replace the link below with the actual download link:
+
+   ```bash
+   wget https://downloads.payara.fish/payara-server-full-<version>.zip
+   ```
+
+4. **Extract Payara Server**:
+   Once the download is complete, unzip the downloaded archive using the following command. Replace `<version>` with the actual version number you downloaded:
+
+   ```bash
+   unzip payara-server-full-<version>.zip
+   ```
+
+5. **Configure Domain and Start Payara Server**:
+   Navigate to the extracted directory:
+
+   ```bash
+   cd payara5
+   ```
+
+   Create a new domain:
+
+   ```bash
+   bin/asadmin create-domain --domaindir ~/payara5/glassfish/domains yourdomainname
+   ```
+
+   Start the Payara Server domain:
+
+   ```bash
+   bin/asadmin start-domain yourdomainname
+   ```
+
+6. **Access Payara Server Admin Console**:
+   You can access the Payara Server Admin Console by opening a web browser and entering the following URL:
+
+   ```
+   http://localhost:4848
+   ```
+
+   You can log in using the admin credentials you provided during domain creation.
+
+Remember to replace `<version>` and `yourdomainname` with appropriate values as needed. Additionally, please check the official Payara documentation or website for any updates or changes that might have occurred after my last knowledge update in September 2021.
+
 # Apache Webserver
 Install the Apache webserver using Webmin. Setup the required virtual servers. For example, create a server with Document root /var/www/html/main, Server Name srvr.dpbennett.com.jm and Port 80. However, the port for the default virtual server should be changed to say 90 so that the Glassfish/Payara application server can be run on port 80.
 
@@ -12,6 +82,7 @@ Setup redirect in the head tag of the index.html file as follows:
 Install PHP with `sudo apt install php`. Install the Apache PHP module with `sudo apt install libapache2-mod-php`. Enable the PHP module with Webmin through `Apache Webserver` -> `Global configuration` -> `Configure Apache Modules`.
 # MySQL
 Install the MySQL database server with Webmin. Create a user with `User Permissions` and grant the user all permissions. Create a general purpose database. For example, create a database called dpba that can be used to store WordPress tables.
+
 # WordPress
 Prepare the web space as follows:
 ## Install WordPress
