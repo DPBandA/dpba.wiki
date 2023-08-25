@@ -131,3 +131,5 @@ Install certbot using the instructions found [here](https://certbot.eff.org/inst
 
 Setup SSL for a domain using the command `sudo certbot --apache`.
 
+Secure the Payara application server using the blog post found [here](https://blog.payara.fish/configuring-ssl/tls-certificates-with-payara-server-and-lets-encrypt).
+
