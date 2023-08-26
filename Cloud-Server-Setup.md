@@ -133,3 +133,16 @@ Setup SSL for a domain using the command `sudo certbot --apache`.
 
 Secure the Payara application server using the blog post found [here](https://blog.payara.fish/configuring-ssl/tls-certificates-with-payara-server-and-lets-encrypt).
 
+# LDAP Server
+Install and configure the LDAP Server using Webmin. 
+
+## Configuration
+
+Configure the server as follows:
+
+`Root DN for LDAP database: dc=dpbennett,dc=com,dc=jm`
+`Administration login DN: cn=admin,dc=dpbennett,dc=com,dc=jm`
+
+The adminstrator password should be changed as necessary. Apply the changes when done.
+
+Create a tree with the distinguished name `dc=dpbennett,dc=com,dc=jm`. Apply the changes when done.
