@@ -141,6 +141,7 @@ Install and configure the LDAP Server using Webmin.
 Configure the server as follows:
 
 `Root DN for LDAP database: dc=dpbennett,dc=com,dc=jm`
+
 `Administration login DN: cn=admin,dc=dpbennett,dc=com,dc=jm`
 
 The adminstrator password should be changed as necessary. Apply the changes when done.
