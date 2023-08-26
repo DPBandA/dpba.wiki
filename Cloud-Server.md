@@ -147,3 +147,5 @@ Configure the server as follows:
 The adminstrator password should be changed as necessary. Apply the changes when done.
 
 Create a tree with the distinguished name `dc=dpbennett,dc=com,dc=jm`. Apply the changes when done.
+
+NB: May have to add the JVM option: `--add-opens=java.naming/com.sun.jndi.ldap=ALL-UNNAMED` to the Payara application server if LDAP authentication fails.
