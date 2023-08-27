@@ -149,3 +149,102 @@ The adminstrator password should be changed as necessary. Apply the changes when
 Create a tree with the distinguished name `dc=dpbennett,dc=com,dc=jm`. Apply the changes when done.
 
 NB: May have to add the JVM option: `--add-opens=java.naming/com.sun.jndi.ldap=ALL-UNNAMED` to the Payara application server if LDAP authentication fails.
+
+# Firewall
+Setting up a firewall on Ubuntu can be accomplished using the built-in firewall management tool called "UFW" (Uncomplicated Firewall). UFW provides a simplified interface for managing iptables, which is the default firewall management tool for Linux systems. Here's a step-by-step guide on how to set up a basic firewall using UFW on Ubuntu:
+
+**Step 1: Check UFW Status**
+Check if UFW is installed and enabled by default. Open a terminal and run the following command:
+
+```bash
+sudo ufw status
+```
+
+If UFW is not installed, you can install it using:
+
+```bash
+sudo apt-get update
+sudo apt-get install ufw
+```
+
+**Step 2: Configure Firewall Rules**
+Here's a basic example of how to configure UFW to allow essential services like SSH and enable the firewall:
+
+1. Allow SSH (assuming you are using SSH to manage your server):
+   
+   ```bash
+   sudo ufw allow OpenSSH
+   ```
+
+2. Enable the firewall:
+
+   ```bash
+   sudo ufw enable
+   ```
+
+3. Check the status to ensure the rules are applied:
+
+   ```bash
+   sudo ufw status
+   ```
+
+**Step 3: Additional Rules**
+You can add rules to allow or deny specific services or ports. Here are a few examples:
+
+- Allow HTTP (port 80):
+
+  ```bash
+  sudo ufw allow 80/tcp
+  ```
+
+- Allow HTTPS (port 443):
+
+  ```bash
+  sudo ufw allow 443/tcp
+  ```
+
+- Deny a specific port (for example, block port 22):
+
+  ```bash
+  sudo ufw deny 22/tcp
+  ```
+
+**Step 4: Advanced Configuration**
+UFW also supports more advanced configurations, such as allowing or denying traffic from specific IP addresses, setting up port ranges, and specifying protocols. Here are a few examples:
+
+- Allow traffic from a specific IP address:
+
+  ```bash
+  sudo ufw allow from 192.168.1.100
+  ```
+
+- Allow a range of ports:
+
+  ```bash
+  sudo ufw allow 3000:4000/tcp
+  ```
+
+- Allow a specific protocol (e.g., UDP):
+
+  ```bash
+  sudo ufw allow 53/udp
+  ```
+
+**Step 5: Disable and Remove Rules**
+If you need to disable or delete rules, you can use the following commands:
+
+- To disable UFW:
+
+  ```bash
+  sudo ufw disable
+  ```
+
+- To delete a rule:
+
+  ```bash
+  sudo ufw delete allow 80/tcp
+  ```
+
+Remember that improper firewall rules can lock you out of your system or disrupt network services. Always be cautious when making changes.
+
+Please adapt these steps to your specific needs and the services you are running on your Ubuntu system. It's a good practice to read the UFW documentation or refer to official sources for more in-depth configuration options and security considerations.
